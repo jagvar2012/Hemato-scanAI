@@ -256,7 +256,29 @@
         "⚠️Our project is an educational prototype. It cannot diagnose cancer or replace professional medical testing.⚠️";
 
       result.append(heading, label, confidenceText, disclaimer);
-    }
+   const treatmentHeading = document.createElement("h3");
+treatmentHeading.textContent = "Treatment Information";
+
+const treatmentText = document.createElement("p");
+
+if (prediction.className.trim().toLowerCase() === "all samples") {
+    treatmentText.textContent =
+        "ALL (Acute Lymphoblastic Leukemia): Treatment is available. " +
+        "Treatment may include chemotherapy, targeted therapy or other " +
+        "specialist treatments. Many patients achieve long-term remission, " +
+        "and some are cured. Outcomes depend on the individual case.";
+} else {
+    treatmentText.textContent =
+        "Non-ALL: This is a broad image category, not a specific disease. " +
+        "A treatment cannot be determined from this AI prediction.";
+}
+
+const treatmentNote = document.createElement("p");
+treatmentNote.textContent =
+    "Important: This is educational information only. An AI image prediction " +
+    "cannot diagnose a disease. Diagnosis and treatment decisions require qualified medical professionals.";
+
+result.append(treatmentHeading, treatmentText, treatmentNote); }
 
     async function analyse() {
       if (!model) {
