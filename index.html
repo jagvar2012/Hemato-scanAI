@@ -178,14 +178,15 @@
     let isAnalysing = false;
 
     function setResult(message, isError = false) {
-      result.textContent = message;
+    result.textContent = message;
 
-      if (isError) {
+    if (isError) {
         result.classList.add("error");
-      } else {
+        result.classList.remove("scanning");
+    } else {
         result.classList.remove("error");
-      }
     }
+}
 
     function updateAnalyseButton() {
       const canAnalyse =
@@ -324,7 +325,7 @@ result.append(treatmentHeading, treatmentText, treatmentNote); }
       isAnalysing = true;
       updateAnalyseButton();
       setResult("Analysing image…");
-
+      result.classList.add("scanning");
       try {
         await waitForImageLoad();
 
@@ -347,9 +348,11 @@ result.append(treatmentHeading, treatmentText, treatmentNote); }
           );
           return;
         }
-
+      await new Promise(resolve => setTimeout(resolve, 1000));
+result.classList.remove("scanning");
         showPrediction(bestPrediction);
       } catch (error) {
+       result.classList.remove("scanning");
         console.error("Image analysis error:", error);
         setResult(
           "Could not analyse this image. Please try another image.",
